@@ -1,0 +1,46 @@
+---
+import { itineraries } from "../../data/content";
+import Layout from "../../layouts/Layout.astro";
+import { images } from "../../config";
+---
+<Layout title="Itineraries | East Africa Safari Advisor" description="Sample East Africa safari itineraries across Kenya, Tanzania and Zanzibar.">
+  <section class="subpage-hero">
+    <div class="page-wrap">
+      <p class="eyebrow light">EXPLORE · ITINERARIES</p>
+      <h1>Sample safari itineraries</h1>
+      <p class="lede">Use these proven routes as a starting point, then tailor dates, pace and lodge style to your budget.</p>
+    </div>
+  </section>
+  <section class="subpage-body page-wrap">
+    <div class="journey-grid">
+      <div class="journey-card">
+        <div class="journey-image"><img src={images.mara} alt="Masai Mara" /><span>03 DAYS</span></div>
+        <div class="journey-info">
+          <h3>A first taste of the Masai Mara</h3>
+          <p>Nairobi → Masai Mara → Nairobi. Short fly-in or road safari for peak wildlife viewing.</p>
+          <a class="journey-link" href="/get-quotes/">Get quotes for this route ↗</a>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-image"><img src={images.zanzibar} alt="Zanzibar coast" /><span>07 DAYS</span></div>
+        <div class="journey-info">
+          <h3>Kenya, from savannah to coast</h3>
+          <p>Nairobi → Masai Mara → Zanzibar. Classic wildlife paired with beach downtime.</p>
+          <a class="journey-link" href="/get-quotes/">Get quotes for this route ↗</a>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-image"><img src={images.kilimanjaro} alt="Kilimanjaro & Tanzania" /><span>10 DAYS</span></div>
+        <div class="journey-info">
+          <h3>Kenya &amp; Tanzania highlights</h3>
+          <p>Masai Mara → Serengeti → Ngorongoro Crater. Two countries, one seamless overland loop.</p>
+          <a class="journey-link" href="/get-quotes/">Get quotes for this route ↗</a>
+        </div>
+      </div>
+    </div>
+    <h2 class="list-heading">Day-by-day sample routes</h2>
+    <ul class="link-list">
+      {itineraries.map((x) => <li><a href={`/itineraries/${x.slug}/`}>{x.title}</a></li>)}
+    </ul>
+  </section>
+</Layout>

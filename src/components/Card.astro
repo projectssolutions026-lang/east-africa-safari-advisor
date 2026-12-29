@@ -1,0 +1,4 @@
+---
+const {title,description,href,label='Explore',image}=Astro.props;
+---
+<article class="card"><div class="card-image">{image && <img src={image} alt={title} loading="lazy"/>}</div><div class="card-body">{label && <span class="pill">{label}</span>}<h3>{title}</h3><p>{description}</p><a class="card-link" href={href}>Explore guide →</a></div></article>

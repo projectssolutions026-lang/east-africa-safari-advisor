@@ -1,0 +1,41 @@
+---
+import { guides } from "../../data/content";
+import Layout from "../../layouts/Layout.astro";
+---
+<Layout title="Planning Guides | East Africa Safari Advisor" description="Practical guides for planning your East Africa safari.">
+  <section class="subpage-hero">
+    <div class="page-wrap">
+      <p class="eyebrow light">EXPLORE · PLANNING GUIDES</p>
+      <h1>Practical safari planning guides</h1>
+      <p class="lede">Straightforward advice on budgets, seasons, packing and choosing the right operator.</p>
+    </div>
+  </section>
+  <section class="subpage-body page-wrap">
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Best time to visit East Africa</h3>
+        <p>June to October brings dry skies and the Great Migration river crossings. December to February offers calving season in the southern Serengeti and warm beach weather in Zanzibar.</p>
+        <a class="text-link" href="/tools/migration-month-finder/">Check by month ↗</a>
+      </div>
+      <div class="info-card">
+        <h3>How much does a safari cost?</h3>
+        <p>Budget camping starts around $180–$250 per person per day, mid-range lodges $350–$550, and luxury camps $750+, depending on season and park fees.</p>
+        <a class="text-link" href="/tools/safari-cost-estimator/">Estimate your trip ↗</a>
+      </div>
+      <div class="info-card">
+        <h3>Kenya vs. Tanzania</h3>
+        <p>Kenya excels for shorter, accessible safaris and private conservancies. Tanzania shines for vast Serengeti plains and the Ngorongoro Crater.</p>
+        <a class="text-link" href="/safaris/">Compare destinations ↗</a>
+      </div>
+      <div class="info-card">
+        <h3>Choosing a licensed operator</h3>
+        <p>Always verify KATO/TATO membership, vehicle standards, guide certification and transparent park-fee breakdowns before paying a deposit.</p>
+        <a class="text-link" href="/how-it-works/">How we vet operators ↗</a>
+      </div>
+    </div>
+    <h2 class="list-heading">All planning guides</h2>
+    <ul class="link-list">
+      {guides.map((x) => <li><a href={`/guides/${x.slug}/`}>{x.title}</a></li>)}
+    </ul>
+  </section>
+</Layout>

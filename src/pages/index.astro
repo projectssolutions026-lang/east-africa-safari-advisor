@@ -1,0 +1,133 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, images } from "../config";
+
+const destinations = [
+  { name: "Kenya", detail: "Mara, Amboseli & Samburu", image: images.mara, alt: "Masai Mara savannah in Kenya" },
+  { name: "Tanzania", detail: "Serengeti & Ngorongoro", image: images.kilimanjaro, alt: "Mount Kilimanjaro and East African plains" },
+  { name: "Uganda & Rwanda", detail: "Forest gorilla trekking", image: images.gorilla, alt: "Mountain gorilla in East African rainforest" },
+  { name: "Zanzibar", detail: "Indian Ocean beach escapes", image: images.zanzibar, alt: "Zanzibar coastline and turquoise water" }
+];
+
+const journeys = [
+  { days: "03 DAYS", name: "A first taste of the Masai Mara", route: "Nairobi → Masai Mara", image: images.mara },
+  { days: "07 DAYS", name: "Kenya, from savannah to coast", route: "Nairobi → Mara → Zanzibar", image: images.zanzibar },
+  { days: "10 DAYS", name: "Kenya & Tanzania highlights", route: "Mara → Serengeti → Kilimanjaro", image: images.kilimanjaro }
+];
+
+const whatsappAskUrl = `${site.whatsappHref}?text=${encodeURIComponent("Hello East Africa Safari Advisor, I'd like to ask about a safari.")}`;
+---
+<Layout isHome={true}>
+  <section class="hero">
+    <div class="hero-image" role="img" aria-label="Leopard"></div>
+    <noscript><style set:html={`.hero-image{background-image:url('${images.hero[0]}')}`}></style></noscript>
+    <script is:inline define:vars={{ photos: images.hero }}>
+      (() => {
+        const focus = ["center 48%", "center 35%", "center 30%"];
+        let i = 0;
+        try {
+          const last = parseInt(localStorage.getItem("easa_hero_index"), 10);
+          i = Number.isNaN(last) ? 0 : (last + 1) % photos.length;
+          localStorage.setItem("easa_hero_index", String(i));
+        } catch {}
+        const el = document.querySelector(".hero-image");
+        el.style.backgroundImage = `url('${photos[i]}')`;
+        el.style.backgroundPosition = focus[i];
+      })();
+    </script>
+    <div class="hero-shade"></div>
+    <div class="hero-content page-wrap">
+      <p class="eyebrow light">KENYA · TANZANIA · UGANDA · RWANDA · ZANZIBAR</p>
+      <h1>Go beyond the<br /><em>ordinary safari.</em></h1>
+      <p class="hero-lede">Thoughtful East Africa travel planning, honest costs and local insight — from your first idea to the right operator.</p>
+      <div class="hero-actions">
+        <a class="button button-clay" href="/get-quotes/">Get 2 vetted operator quotes <span>↗</span></a>
+        <a class="button button-light-outline desktop-only-call" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+        <a class="text-link light-link" href="#destinations">Explore destinations <span>↓</span></a>
+      </div>
+      <div class="hero-note"><span class="note-line"></span> Independent advice. Local connections. Your journey.</div>
+    </div>
+    <div class="hero-stamp"><span>CURATED<br />IN EAST AFRICA</span><b>EA</b></div>
+  </section>
+
+  <section class="trust-strip" aria-label="Our approach">
+    <div><span class="trust-icon">⌖</span><p><strong>Local perspective</strong><small>Nairobi-based insight</small></p></div>
+    <div><span class="trust-icon">◎</span><p><strong>Clear cost guidance</strong><small>Indicative, transparent pricing</small></p></div>
+    <div><span class="trust-icon">✳</span><p><strong>Vetted introductions</strong><small>Connect with local operators</small></p></div>
+    <div><span class="trust-icon">◷</span><p><strong>Season-aware planning</strong><small>Choose the right time to go</small></p></div>
+  </section>
+
+  <section class="section page-wrap" id="destinations">
+    <div class="section-heading">
+      <div><p class="eyebrow">01 / FIND YOUR WILD</p><h2>Explore East Africa</h2></div>
+      <p class="section-intro">From open savannahs to ancient forests and quiet Indian Ocean shores, find the places that speak to you.</p>
+    </div>
+    <div class="destination-grid">
+      {destinations.map((item, index) => (
+        <a class={`destination-card destination-${index + 1}`} href="/safaris/">
+          <img src={item.image} alt={item.alt} loading="lazy" />
+          <span class="card-number">0{index + 1}</span>
+          <span class="destination-copy"><strong>{item.name}</strong><small>{item.detail}</small></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="split-feature" id="planning">
+    <div class="split-photo" role="img" aria-label="Masai Mara landscape in East Africa"></div>
+    <div class="split-copy">
+      <p class="eyebrow">A BETTER WAY TO PLAN</p>
+      <h2>Good advice makes<br /><em>the difference.</em></h2>
+      <p>Safari planning can feel complicated. We make it clearer with practical destination guides, realistic budget ranges, seasonal context and introductions to licensed local tour operators.</p>
+      <a class="button button-outline" href="/how-it-works/">See how it works <span>↗</span></a>
+      <div class="feature-caption"><span>01</span> Independent safari planning, based in Nairobi.</div>
+    </div>
+  </section>
+
+  <section class="section page-wrap" id="journeys">
+    <div class="section-heading">
+      <div><p class="eyebrow">02 / TAKE THE SCENIC ROUTE</p><h2>Journeys to inspire you</h2></div>
+      <a class="text-link" href="/itineraries/">View all itineraries <span>↗</span></a>
+    </div>
+    <div class="journey-grid">
+      {journeys.map((trip) => (
+        <a class="journey-card" href="/itineraries/">
+          <div class="journey-image"><img src={trip.image} alt={trip.name} loading="lazy" /><span>{trip.days}</span></div>
+          <div class="journey-info"><h3>{trip.name}</h3><p>{trip.route}</p><span class="journey-link">Explore journey ↗</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="tools-section" id="tools">
+    <div class="page-wrap">
+      <div class="section-heading tools-heading">
+        <div><p class="eyebrow light">03 / MAKE THE DETAILS SIMPLE</p><h2>Plan with confidence.</h2></div>
+        <p class="section-intro">A little clarity goes a long way. Start with the practical details, then shape a trip around what matters to you.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="/tools/safari-cost-estimator/">
+          <span class="tool-symbol">↗</span><p class="eyebrow">BUDGET PLANNER</p><h3>Safari Cost<br />Estimator</h3>
+          <p>Build an indicative land-only budget based on your route, travel dates and comfort level.</p><span class="tool-action">Estimate your trip <b>→</b></span>
+        </a>
+        <a class="tool-card" href="/tools/migration-month-finder/">
+          <span class="tool-symbol">◷</span><p class="eyebrow">SEASON GUIDE</p><h3>Migration &<br />Month Finder</h3>
+          <p>Explore seasonal wildlife patterns, weather and the places worth considering each month.</p><span class="tool-action">Find your month <b>→</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band page-wrap">
+    <div><p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Let's make your safari<br /><em>feel like yours.</em></h2></div>
+    <div class="quote-side">
+      <p>Share a few details about the trip you have in mind. We'll help connect you with up to two suitable, vetted local operators.</p>
+      <div class="quote-actions">
+        <a class="button button-clay" href="/get-quotes/">Get 2 operator quotes <span>↗</span></a>
+        <a class="button button-outline desktop-only-call" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+      </div>
+      <a class="text-link" href={whatsappAskUrl} target="_blank" rel="noopener noreferrer">Or ask the advisor on WhatsApp ↗</a>
+    </div>
+  </section>
+</Layout>

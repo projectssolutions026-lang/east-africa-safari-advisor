@@ -1,0 +1,47 @@
+---
+import { destinations } from "../../data/content";
+import Layout from "../../layouts/Layout.astro";
+import { images } from "../../config";
+---
+<Layout title="Destinations | East Africa Safari Advisor" description="Explore Kenya, Tanzania, Uganda, Rwanda and Zanzibar safari destinations.">
+  <section class="subpage-hero">
+    <div class="page-wrap">
+      <p class="eyebrow light">EXPLORE · DESTINATIONS</p>
+      <h1>East Africa safari destinations</h1>
+      <p class="lede">Choose from iconic savannahs, rainforest primate treks, and Indian Ocean islands.</p>
+    </div>
+  </section>
+  <section class="subpage-body page-wrap">
+    <div class="info-grid">
+      <div class="info-card">
+        <img src={images.mara} alt="Masai Mara, Kenya" style="height:220px;margin-bottom:18px;" />
+        <h2>Kenya</h2>
+        <p>Masai Mara, Amboseli, Samburu, Lake Nakuru and Laikipia. Ideal for first-time safaris and the Great Migration.</p>
+        <a class="text-link" href="/get-quotes/">Request Kenya quotes ↗</a>
+      </div>
+      <div class="info-card">
+        <img src={images.kilimanjaro} alt="Tanzania & Kilimanjaro" style="height:220px;margin-bottom:18px;" />
+        <h2>Tanzania</h2>
+        <p>Serengeti, Ngorongoro Crater, Tarangire and Mount Kilimanjaro views with world-class wildlife density.</p>
+        <a class="text-link" href="/get-quotes/">Request Tanzania quotes ↗</a>
+      </div>
+      <div class="info-card">
+        <img src={images.gorilla} alt="Gorilla trekking in Uganda & Rwanda" style="height:220px;margin-bottom:18px;" />
+        <h2>Uganda &amp; Rwanda</h2>
+        <p>Bwindi Impenetrable Forest and Volcanoes National Park for unforgettable mountain gorilla trekking.</p>
+        <a class="text-link" href="/get-quotes/">Request gorilla trekking quotes ↗</a>
+      </div>
+      <div class="info-card">
+        <img src={images.zanzibar} alt="Zanzibar beach escape" style="height:220px;margin-bottom:18px;" />
+        <h2>Zanzibar</h2>
+        <p>Stone Town culture and turquoise Indian Ocean beaches — the classic finish to a bush safari.</p>
+        <a class="text-link" href="/get-quotes/">Request bush + beach quotes ↗</a>
+      </div>
+    </div>
+    <h2 class="list-heading">Destination guides</h2>
+    <ul class="link-list">
+      {destinations.map((x) => <li><a href={`/safaris/${x.slug}/`}>{x.name}</a></li>)}
+    </ul>
+    <p class="more-links"><a class="text-link" href="/gorilla-trekking/">Gorilla trekking guides</a> <a class="text-link" href="/kilimanjaro/">Kilimanjaro routes</a></p>
+  </section>
+</Layout>

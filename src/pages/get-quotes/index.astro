@@ -1,0 +1,68 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { site } from "../../config";
+---
+<Layout title="Get 2 Vetted Operator Quotes | East Africa Safari Advisor">
+  <section class="subpage-hero">
+    <div class="page-wrap">
+      <p class="eyebrow light">GET QUOTES</p>
+      <h1>Get 2 vetted operator quotes</h1>
+      <p class="lede">Share a few details below and we'll connect you with up to two suitable local operators.</p>
+    </div>
+  </section>
+  <section class="subpage-body page-wrap">
+    <form id="quote-form" class="quote-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" required placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="destination">Destination(s)</label>
+          <select id="destination" name="destination">
+            <option>Kenya (Mara, Amboseli, Samburu)</option>
+            <option>Tanzania (Serengeti, Ngorongoro)</option>
+            <option>Uganda / Rwanda (Gorilla Trekking)</option>
+            <option>Zanzibar Beach Extension</option>
+            <option>Multi-Country Combo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget">Budget Range (per person / day)</label>
+          <select id="budget" name="budget">
+            <option>$180 – $250 (Budget)</option>
+            <option>$350 – $550 (Mid-Range)</option>
+            <option>$750+ (Luxury)</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dates">Preferred Dates / Month</label>
+          <input id="dates" name="dates" type="text" placeholder="e.g. August 2027" />
+        </div>
+        <div class="form-group">
+          <label for="travelers">Number of Travellers</label>
+          <input id="travelers" name="travelers" type="text" placeholder="e.g. 2 adults" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="notes">Trip Notes &amp; Priorities</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="Tell us what you'd love to see or any special requirements..."></textarea>
+      </div>
+      <p class="form-note">By sending, you agree we may share these details with up to two local operators. <a href="/privacy/">Privacy</a></p>
+      <div class="quote-actions">
+        <button type="submit" class="button button-clay">Send Brief via WhatsApp ↗</button>
+        <a href={site.phoneHref} class="button button-outline desktop-only-call">Call {site.phoneDisplay}</a>
+      </div>
+      <div id="quote-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+</Layout>

@@ -1,0 +1,4 @@
+---
+const {items=[]}=Astro.props;
+---
+<section><h2>Common questions</h2>{items.map((f:any)=><details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>

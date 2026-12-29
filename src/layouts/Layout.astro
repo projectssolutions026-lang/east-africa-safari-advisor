@@ -1,0 +1,104 @@
+---
+import { site } from "../config";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  isHome?: boolean;
+}
+
+const {
+  title = `${site.name} | Plan Your Safari`,
+  description = "Plan an East Africa safari with clear costs, seasonal guidance and introductions to vetted local tour operators.",
+  isHome = false
+} = Astro.props;
+
+const whatsappPlanUrl = `${site.whatsappHref}?text=${encodeURIComponent("Hello East Africa Safari Advisor, I'd like help planning a safari.")}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#142b24" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label={`${site.name} home`}>
+        <span class="brand-mark">EA</span>
+        <span class="brand-copy"><strong>East Africa</strong><small>Safari Advisor</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href={isHome ? "#destinations" : "/safaris/"}>Destinations</a>
+        <a href={isHome ? "#journeys" : "/itineraries/"}>Itineraries</a>
+        <a href={isHome ? "#planning" : "/guides/"}>Planning guides</a>
+        <a href={isHome ? "#tools" : "/tools/"}>Tools</a>
+        <a class="nav-call desktop-only-call" href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}>
+          Call {site.phoneDisplay}
+        </a>
+        <a class="nav-cta" href="/get-quotes/">Get 2 quotes <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main page-wrap">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="/">
+            <span class="brand-mark">EA</span>
+            <span class="brand-copy"><strong>East Africa</strong><small>Safari Advisor</small></span>
+          </a>
+          <p>{site.tagline}</p>
+          <div class="footer-contact">
+            <a class="button button-gold-outline desktop-only-call" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+            <a class="text-link light-link" href={whatsappPlanUrl} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay} ↗</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <strong>Explore</strong>
+          <a href="/safaris/">Destinations</a>
+          <a href="/itineraries/">Itineraries</a>
+          <a href="/guides/">Planning guides</a>
+          <a href="/tools/">Planning tools</a>
+        </div>
+        <div class="footer-links">
+          <strong>About</strong>
+          <a href="/about/">About the advisor</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/disclosure/">Full disclosure</a>
+          <a href="/get-quotes/">Get quotes</a>
+        </div>
+      </div>
+      <div class="footer-bottom page-wrap">
+        <p>© <span id="copyright-year">{new Date().getFullYear()}</span> {site.name}. Based in Nairobi, Kenya. · {site.credit}</p>
+        <div>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </div>
+      </div>
+      <div class="disclosure page-wrap">
+        Independent safari advisor and referral desk. We do not operate tours or take payments on this website. If you book, you pay the operator directly under their terms. Operators may pay us a referral fee when a referred traveller books.
+      </div>
+    </footer>
+
+    <!-- Mobile layout intentionally unchanged (with updated Kenyan number) -->
+    <div class="mobile-cta">
+      <a href={whatsappPlanUrl} class="mobile-whatsapp" aria-label="Ask on WhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="/get-quotes/" class="mobile-quote">Get 2 quotes ↗</a>
+    </div>
+
+    <script src="/js/home.js" defer></script>
+  </body>
+</html>

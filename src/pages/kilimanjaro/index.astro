@@ -1,0 +1,4 @@
+---
+import Layout from '../../layouts.astro'; import Card from '../../components/Card.astro'; import {routes} from '../../data/content';
+---
+<Layout title="Kilimanjaro climbing routes"><section class="page-hero container"><span class="eyebrow">Mountain planning</span><h1>Choose a Kilimanjaro route</h1><p>Compare the main route characteristics, acclimatisation options, accommodation and indicative planning considerations.</p></section><section class="section container"><div class="cards">{routes.map(r=><Card title={r.name} description={`${r.scenery} Typical options: ${r.daysOptions.join(' or ')} days.`} href={`/kilimanjaro/${r.slug}/`} label={r.difficulty}/>)}</div></section></Layout>

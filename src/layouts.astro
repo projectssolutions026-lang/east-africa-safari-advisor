@@ -1,0 +1,8 @@
+---
+import Layout from './layouts/Layout.astro';
+import { site } from './config';
+const { title, description = site.tagline } = Astro.props;
+---
+<Layout title={`${title} | ${site.name}`} description={description}>
+  <div class="legacy"><slot /></div>
+</Layout>

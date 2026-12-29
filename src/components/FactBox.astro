@@ -1,0 +1,4 @@
+---
+const {items=[]}=Astro.props;
+---
+<div class="fact-grid">{items.map((item:any)=><div class="fact"><small>{item.label}</small><strong>{item.value}</strong></div>)}</div>
