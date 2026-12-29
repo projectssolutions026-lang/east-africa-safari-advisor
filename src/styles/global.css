@@ -445,6 +445,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Narrow desktop: keep the header on one line */
 @media (min-width: 851px) and (max-width: 1120px) {
   .primary-nav { gap: 14px; }
-  .nav-call { font-size: 0; }
-  .nav-call::after { content: "Call us"; font-size: 12px; }
 }

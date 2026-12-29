@@ -9,9 +9,12 @@
 - The hero photo is now picked before the page is drawn, so returning visitors no longer see leo1 flash first.
 - Each photo has its own crop position.
 
+## Phone number
+- The number is no longer printed on the site. Buttons and links say "Call us" or "WhatsApp us" and still use 0706855633.
+
 ## Buttons and layout
 - Consistent hover and keyboard-focus styles.
-- Narrow desktop windows show "Call us" in the header so it stays on one line.
+- Tighter header spacing on narrow desktop windows.
 
 ## Content
 - Index pages now link to the destination, itinerary and guide pages.
@@ -26,8 +29,10 @@
 - The quote form opens WhatsApp. The old Google Sheet lead capture is no longer connected.
 
 ## Files changed
+- Edited: src/pages/about/index.astro
 - Edited: public/js/home.js
 - Edited: src/layouts.astro
+- Edited: src/layouts/Layout.astro
 - Deleted: src/pages/about.astro
 - Deleted: src/pages/api/leads.ts
 - Deleted: src/pages/api/wa.ts

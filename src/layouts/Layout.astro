@@ -42,8 +42,8 @@ const whatsappPlanUrl = `${site.whatsappHref}?text=${encodeURIComponent("Hello E
         <a href={isHome ? "#journeys" : "/itineraries/"}>Itineraries</a>
         <a href={isHome ? "#planning" : "/guides/"}>Planning guides</a>
         <a href={isHome ? "#tools" : "/tools/"}>Tools</a>
-        <a class="nav-call desktop-only-call" href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}>
-          Call {site.phoneDisplay}
+        <a class="nav-call desktop-only-call" href={site.phoneHref}>
+          Call us
         </a>
         <a class="nav-cta" href="/get-quotes/">Get 2 quotes <span aria-hidden="true">↗</span></a>
       </nav>
@@ -62,8 +62,8 @@ const whatsappPlanUrl = `${site.whatsappHref}?text=${encodeURIComponent("Hello E
           </a>
           <p>{site.tagline}</p>
           <div class="footer-contact">
-            <a class="button button-gold-outline desktop-only-call" href={site.phoneHref}>Call {site.phoneDisplay}</a>
-            <a class="text-link light-link" href={whatsappPlanUrl} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay} ↗</a>
+            <a class="button button-gold-outline desktop-only-call" href={site.phoneHref}>Call us</a>
+            <a class="text-link light-link" href={whatsappPlanUrl} target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a>
           </div>
         </div>
         <div class="footer-links">
