@@ -24,6 +24,8 @@ const whatsappPlanUrl = `${site.whatsappHref}?text=${encodeURIComponent("Hello E
     <meta name="description" content={description} />
     <meta name="theme-color" content="#56502B" />
     <title>{title}</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
@@ -31,7 +33,7 @@ const whatsappPlanUrl = `${site.whatsappHref}?text=${encodeURIComponent("Hello E
   <body>
     <header class="site-header">
       <a class="brand" href="/" aria-label={`${site.name} home`}>
-        <span class="brand-mark">EA</span>
+        <img class="brand-mark" src="/logo.png" alt="" width="48" height="48" />
         <span class="brand-copy"><strong>East Africa</strong><small>Safari Advisor</small></span>
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
@@ -57,7 +59,7 @@ const whatsappPlanUrl = `${site.whatsappHref}?text=${encodeURIComponent("Hello E
       <div class="footer-main page-wrap">
         <div class="footer-brand">
           <a class="brand brand-light" href="/">
-            <span class="brand-mark">EA</span>
+            <img class="brand-mark" src="/logo.png" alt="" width="48" height="48" />
             <span class="brand-copy"><strong>East Africa</strong><small>Safari Advisor</small></span>
           </a>
           <p>{site.tagline}</p>
