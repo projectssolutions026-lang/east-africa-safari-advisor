@@ -28,6 +28,14 @@ if (menuButton && navigation) {
 const quoteForm = document.getElementById("quote-form");
 const quoteFeedback = document.getElementById("quote-feedback");
 if (quoteForm) {
+  // Carry answers over from the planning tools
+  const params = new URLSearchParams(window.location.search);
+  const fields = quoteForm.elements;
+  if (params.get("travelers")) fields.travelers.value = params.get("travelers");
+  if (params.get("month")) fields.dates.value = params.get("month");
+  if (params.get("notes")) fields.notes.value = params.get("notes");
+  if (params.get("tier")) fields.budget.selectedIndex = Number(params.get("tier"));
+
   quoteForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = new FormData(quoteForm);
@@ -53,7 +61,13 @@ if (quoteForm) {
 
     const waUrl = `https://wa.me/254706855633?text=${encodeURIComponent(msg)}`;
     if (quoteFeedback) {
-      quoteFeedback.textContent = `Thanks, ${name}! Opening WhatsApp with your safari brief...`;
+      quoteFeedback.textContent = `Thanks, ${name}! Press send in WhatsApp to share your brief. `;
+      const fallback = document.createElement("a");
+      fallback.href = waUrl;
+      fallback.target = "_blank";
+      fallback.rel = "noopener noreferrer";
+      fallback.textContent = "WhatsApp didn't open? Tap here.";
+      quoteFeedback.append(fallback);
       quoteFeedback.classList.add("is-visible");
     }
     window.open(waUrl, "_blank", "noopener,noreferrer");
